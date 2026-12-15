@@ -1,5 +1,6 @@
 // OpenAPI 3 description of the API, served as interactive docs at /docs (raw JSON at /docs.json).
 // Keep this in step with src/routes when endpoints change.
+import { BASE_PATH } from '../config/basePath.js';
 
 const ref = (name) => ({ $ref: `#/components/schemas/${name}` });
 const json = (schema, example) => ({ content: { 'application/json': { schema, ...(example && { example }) } } });
@@ -34,7 +35,7 @@ Codes expire after 10 minutes, lock after 5 wrong attempts, and can be resent on
 
 All errors have the shape \`{ "error": string, "code"?: string, "details"?: [{ field, message }] }\`.`,
   },
-  servers: [{ url: '/', description: 'This server' }],
+  servers: [{ url: BASE_PATH || '/', description: 'This server' }],
   tags: [
     { name: 'Auth', description: 'Registration, email verification, login and password recovery' },
     { name: 'Balance & Summaries' },

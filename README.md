@@ -15,6 +15,18 @@ npm run dev              # starts on http://localhost:4000 and restarts on file 
 Interactive API docs: **http://localhost:4000/docs** (`/decs` redirects there; raw OpenAPI JSON at `/docs.json`).
 When you add or change an endpoint, update `src/docs/openapi.js` too.
 
+### Behind Apache under a sub-path (e.g. `/pill`)
+
+Set `BASE_PATH=/pill` in `.env`. Every route is then served under it: `/pill/api/...`, `/pill/docs`.
+Apache should pass the path through unchanged (don't strip `/pill`):
+
+```apache
+# sudo a2enmod proxy proxy_http && sudo systemctl reload apache2
+ProxyPreserveHost On
+ProxyPass        /pill http://127.0.0.1:4000/pill
+ProxyPassReverse /pill http://127.0.0.1:4000/pill
+```
+
 ### Gmail SMTP
 
 Codes (OTPs) for email verification and password reset are sent through Gmail:
