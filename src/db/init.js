@@ -1,4 +1,5 @@
 // Creates the database (if missing) and all tables. Run with: npm run db:init
+import '../config/env.js';
 import { readFile } from 'node:fs/promises';
 import mysql from 'mysql2/promise';
 
